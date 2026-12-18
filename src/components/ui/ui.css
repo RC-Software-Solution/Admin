@@ -349,6 +349,21 @@
 .ui-pay--pending, .ui-pay--ignored { color: var(--gray-500); }
 .ui-pay--pending .ui-pay__dot { border: 2px solid var(--gray-300); }
 .ui-pay--ignored .ui-pay__dot { background: var(--gray-300); }
+/* Order reference for kitchen labels: monospace so 6D7T reads letter by letter, selected whole with one click */
+.ui-ref {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--gray-300);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  user-select: all;
+}
 
 /* ===== Row menu ("...") ===== */
 .ui-menu { position: relative; display: inline-block; }
@@ -520,7 +535,7 @@
   }
   .ui-table td[data-slot] { text-align: left; }
   .ui-table td[data-slot]::before { content: none; }
-  .ui-table td[data-slot="select"] { order: -1; flex: none; }
+  .ui-table td[data-slot="select"], .ui-table td[data-slot="lead"] { order: -1; flex: none; }
   .ui-table td[data-slot="title"] { flex: 1 1 0; min-width: 0; }
   .ui-table td[data-slot="amount"] { flex: none; }
   .ui-table td[data-slot="inline"] { flex: 0 1 auto; order: 2; }

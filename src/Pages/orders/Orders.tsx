@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useOrders } from "../../hooks/useOrders";
-import { Alert, Button, Chip, Chips, DataTable, Field, FilterBar, Menu, OrderTrack, PageHeader, PaymentMark, SelectionBar, useToast } from "../../components/ui";
+import { Alert, Button, Chip, Chips, DataTable, Field, FilterBar, Menu, OrderRef, OrderTrack, PageHeader, PaymentMark, SelectionBar, useToast } from "../../components/ui";
 import type { Column, MenuItem } from "../../components/ui";
 import Modal from "../../components/common/Modal";
 import ConfirmDialog from "../../components/common/ConfirmDialog";
@@ -108,6 +108,7 @@ export default function OrdersPage() {
   };
   const columns: Column<Order>[] = [
     ...(unpaidOnly ? [selectColumn] : []),
+    { key: "ref", label: "Ref", mobile: "lead", nowrap: true, cell: (r) => <OrderRef id={r.id} /> },
     {
       key: "customer",
       label: "Customer",

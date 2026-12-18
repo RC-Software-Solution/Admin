@@ -9,9 +9,10 @@ export interface Column<T> {
   cell: (row: T) => ReactNode;
   header?: ReactNode; // replaces the label in the desktop header (e.g. a select-all checkbox)
   align?: "right"; // numbers and actions
-  // Slot on phones: title and amount share the first line, select goes before them, inline cells sit unlabeled
-  // side by side, actions come last, hide drops the cell on phones. Omit for a label/value pair.
-  mobile?: "title" | "amount" | "select" | "inline" | "actions" | "hide";
+  // Slot on phones: title and amount share the first line, select and then lead (a short tag such as the order
+  // reference) go before them, inline cells sit unlabeled side by side, actions come last, hide drops the cell on
+  // phones. Omit for a label/value pair.
+  mobile?: "title" | "amount" | "select" | "lead" | "inline" | "actions" | "hide";
   nowrap?: boolean;
   footer?: ReactNode; // a total or summary shown under the last row; any column with one turns on the footer row
 }
