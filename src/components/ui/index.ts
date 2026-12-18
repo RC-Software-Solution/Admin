@@ -15,6 +15,7 @@ export type { Column } from "./DataTable";
 export { Chip, Chips } from "./Chip";
 export { OrderTrack } from "./OrderTrack";
 export { PaymentMark } from "./PaymentMark";
+export { OrderRef } from "./OrderRef";
 export { Menu } from "./Menu";
 export type { MenuItem } from "./Menu";
 export { SelectionBar } from "./SelectionBar";

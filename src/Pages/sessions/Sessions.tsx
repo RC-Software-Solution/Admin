@@ -5,7 +5,7 @@ import { useSessions } from "../../hooks/useSessions";
 import { useFoodItems } from "../../hooks/useFoodItems";
 import type { MealSession, MealTime, SessionForm, SessionItem } from "../../types/menu";
 import type { Order } from "../../types/orders";
-import { Alert, Badge, Button, Card, DataTable, Field, OrderTrack, PageHeader, PaymentMark, Who } from "../../components/ui";
+import { Alert, Badge, Button, Card, DataTable, Field, OrderRef, OrderTrack, PageHeader, PaymentMark, Who } from "../../components/ui";
 import type { BadgeTone, Column } from "../../components/ui";
 import Modal from "../../components/common/Modal";
 import ConfirmDialog from "../../components/common/ConfirmDialog";
@@ -113,6 +113,7 @@ export default function SessionsPage() {
   ];
 
   const orderColumns: Column<Order>[] = [
+    { key: "ref", label: "Ref", mobile: "lead", nowrap: true, cell: (o) => <OrderRef id={o.id} /> },
     {
       key: "customer",
       label: "Customer",

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { ReactNode } from "react";
-import { Alert, Avatar, Badge, Button, Card, Chip, Chips, DataTable, Drawer, EmptyState, Field, FilterBar, Mark, Menu, OrderTrack, PageHeader, PaymentMark, SearchField, Segmented, SelectionBar, Spinner, Switch, Tabs, Who, useToast } from "../../components/ui";
+import { Alert, Avatar, Badge, Button, Card, Chip, Chips, DataTable, Drawer, EmptyState, Field, FilterBar, Mark, Menu, OrderRef, OrderTrack, PageHeader, PaymentMark, SearchField, Segmented, SelectionBar, Spinner, Switch, Tabs, Who, useToast } from "../../components/ui";
 import type { Column } from "../../components/ui";
 import type { OrderStatus, PaymentStatus } from "../../types/orders";
 
@@ -15,6 +15,7 @@ const ROWS: Row[] = [
 ];
 const COLUMNS: Column<Row>[] = [
   { key: "select", label: "Select", mobile: "select", header: <input type="checkbox" aria-label="Select all" />, cell: (r) => <input type="checkbox" aria-label={`Select ${r.name}`} /> },
+  { key: "ref", label: "Ref", mobile: "lead", nowrap: true, cell: (r) => <OrderRef id={r.id} /> },
   {
     key: "customer",
     label: "Customer",
