@@ -15,6 +15,8 @@ node scripts/check-bundle.mjs dist # fails on localhost URLs, secrets, source ma
 
 Build production artifacts in the default production mode only (`npm run build`, never with `--mode staging` or any other mode): only mode=production enforces the https guard. `--mode staging` is for local rehearsal against `http://localhost`: `npx vite build --mode staging`, then `npx vite preview --mode staging --port 4173`, then `node scripts/check-headers.mjs http://localhost:4173/` to verify the headers.
 
+Error reporting (go-live O1) is off unless `VITE_SENTRY_DSN` is set at build time; see `.env.example` and the Backend's `docs/deploy/SENTRY.md`. Without it the SDK is not in the bundle. With it, also export `VITE_SENTRY_ENVIRONMENT` (`production` or `staging`) and `VITE_SENTRY_RELEASE` (the git SHA). A DSN that is set must be a valid `https://` DSN or the build fails.
+
 `scripts/check-bundle.mjs` and the CI workflow (`.github/workflows/ci.yml`) run the same checks, so a release candidate should be a commit whose CI run is green.
 
 ## Security headers
@@ -25,7 +27,7 @@ The CloudFront response-headers policy is generated from the same source as the 
 node deploy/printCloudFrontPolicy.ts > policy.json
 ```
 
-The printer refuses non-https origins and uses whichever five URLs are exported, so wrong values give a wrong CSP `connect-src`. Attach the policy ONLY to the Admin distribution: it sets `Cross-Origin-Resource-Policy: same-origin`, which would break any other distribution that serves images or assets to the Admin.
+Export `VITE_SENTRY_DSN` too when the build had one: the CSP `connect-src` then allows that DSN's ingest host (and only then). The same goes for `scripts/check-headers.mjs`. The printer refuses non-https origins and uses whichever five URLs are exported, so wrong values give a wrong CSP `connect-src`. Attach the policy ONLY to the Admin distribution: it sets `Cross-Origin-Resource-Policy: same-origin`, which would break any other distribution that serves images or assets to the Admin.
 
 ## Upload
 

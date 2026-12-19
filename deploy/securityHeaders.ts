@@ -1,9 +1,11 @@
 interface Inputs {
   /** Every origin the console calls (from apiOrigins). */
   apiOrigins: string[];
+  /** The Sentry ingest origin (from sentryOrigins): empty when no DSN is configured, so nothing extra is allowed. */
+  sentryOrigins?: string[];
 }
 
-export function buildHeaders({ apiOrigins }: Inputs) {
+export function buildHeaders({ apiOrigins, sentryOrigins = [] }: Inputs) {
   const csp = [
     "default-src 'none'",
     "script-src 'self'",
@@ -11,7 +13,7 @@ export function buildHeaders({ apiOrigins }: Inputs) {
     "font-src 'self'",
     // ponytail: any https image host because image_url has no fixed origin yet; pin to the media bucket once uploads exist
     "img-src 'self' data: https:",
-    `connect-src ${["'self'", ...apiOrigins].join(" ")}`,
+    `connect-src ${["'self'", ...apiOrigins, ...sentryOrigins].join(" ")}`,
     "manifest-src 'self'",
     "base-uri 'none'",
     "form-action 'self'",
