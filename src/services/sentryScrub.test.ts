@@ -39,6 +39,7 @@ test("an event keeps the error and component stack, and loses personal data", ()
   assert.equal(event.user.email, "kamal@example.com", "the original is not mutated");
   assert.equal(scrubEvent(null), null);
   assert.deepEqual(scrubBreadcrumb({ message: "a@b.lk", data: { email: "a@b.lk" } }), { message: "[email]", data: { email: "[Filtered]" } });
+  assert.deepEqual(scrubEvent({ extra: { city: "Galle", capacity: 40 } }), { extra: { city: "[Filtered]", capacity: 40 } });
 });
 
 test("the CSP allows the Sentry ingest host only when a DSN is configured", () => {
