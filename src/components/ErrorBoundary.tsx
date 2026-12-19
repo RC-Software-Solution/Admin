@@ -1,4 +1,5 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
+import { reportError } from "../services/sentry";
 
 interface State {
   failed: boolean;
@@ -13,8 +14,8 @@ export default class ErrorBoundary extends Component<{ children: ReactNode }, St
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
-    // ponytail: console only; forward to an error tracker here once one exists (Task 14 alarms cover the API side)
     console.error("Unhandled render error", error, info.componentStack);
+    reportError(error, info.componentStack); // to Sentry, when VITE_SENTRY_DSN is set
   }
 
   render() {
