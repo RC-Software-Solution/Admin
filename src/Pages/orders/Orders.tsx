@@ -4,7 +4,7 @@ import { Alert, Button, Chip, Chips, DataTable, Field, FilterBar, Menu, OrderRef
 import type { Column, MenuItem } from "../../components/ui";
 import Modal from "../../components/common/Modal";
 import ConfirmDialog from "../../components/common/ConfirmDialog";
-import { formatDateTime } from "../../utils/formatDate";
+import { formatDateTime, formatTime } from "../../utils/formatDate";
 import { formatMoney } from "../../utils/formatMoney";
 import { NEXT_STATUSES, type Order, type OrderStatus, type PaymentStatus } from "../../types/orders";
 
@@ -132,7 +132,7 @@ export default function OrdersPage() {
     <div>
       <PageHeader
         title="Orders"
-        subtitle={`Refreshes every 30 seconds${o.updatedAt ? ` · updated ${o.updatedAt.toLocaleTimeString("en-LK", { timeZone: "Asia/Colombo" })}` : ""}`}
+        subtitle={`Refreshes every 30 seconds${o.updatedAt ? ` · updated ${formatTime(o.updatedAt)}` : ""}`}
       />
 
       <Chips label="Order status">

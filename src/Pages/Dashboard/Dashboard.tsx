@@ -8,6 +8,7 @@ import SessionChart from "./SessionChart";
 import TopItemsList from "./TopItemsList";
 import AreaList from "./AreaList";
 import { MAX_DAYS, bucketDays, listDays, rangeDays, unitOf } from "./dashboard.logic";
+import { formatTime } from "../../utils/formatDate";
 
 const dayLabel = (d: string) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-LK", { day: "numeric", month: "short", timeZone: "UTC" });
 
@@ -63,7 +64,7 @@ export default function Dashboard() {
       </div>
 
       <p className="ui-hint">
-        Updated {updatedAt?.toLocaleTimeString()}.{" "}
+        Updated {updatedAt ? formatTime(updatedAt) : ""}.{" "}
         <Button variant="ghost" size="sm" onClick={refresh}>
           Refresh
         </Button>
