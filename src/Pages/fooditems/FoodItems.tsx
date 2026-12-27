@@ -15,6 +15,8 @@ const EMPTY: FoodItemForm = { name: "", description: "", price: "", meal_type: "
 const TYPE_MARK = { veg: { tone: "leaf", label: "Veg" }, "non-veg": { tone: "brick", label: "Non-veg" }, other: { tone: "mist", label: "Other" } } as const;
 
 const csvCell = (v: string | number | boolean | null) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+/** a description written one item per line, for the table's single line */
+const oneLine = (s: string | null) => (s ?? "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean).join(", ");
 const tagsOf = (s: string | null) => (s ?? "").split(",").map((t) => t.trim()).filter(Boolean);
 
 export default function FoodItemsPage() {
@@ -74,7 +76,7 @@ export default function FoodItemsPage() {
   };
 
   const columns: Column<FoodItem>[] = [
-    { key: "item", label: "Item", mobile: "title", cell: (r) => <Who name={r.name} meta={r.description} square tone="auto" size="md" src={r.image_url} /> },
+    { key: "item", label: "Item", mobile: "title", cell: (r) => <Who name={r.name} meta={oneLine(r.description)} square tone="auto" size="md" src={r.image_url} /> },
     { key: "price", label: "Price", align: "right", mobile: "amount", cell: (r) => <strong>{formatMoney(Number(r.price))}</strong> },
     { key: "type", label: "Type", mobile: "hide", cell: (r) => <Mark tone={TYPE_MARK[r.meal_type].tone}>{TYPE_MARK[r.meal_type].label}</Mark> },
     {
@@ -169,8 +171,8 @@ export default function FoodItemsPage() {
           <Field label="Name">
             <input value={form.name} onChange={set("name")} required />
           </Field>
-          <Field label="Description" optional>
-            <textarea rows={2} value={form.description ?? ""} onChange={set("description")} />
+          <Field label="Description" optional hint="Tip: put each item on its own line and customers see it as a list. Put the main items first.">
+            <textarea rows={4} value={form.description ?? ""} onChange={set("description")} />
           </Field>
           <div className="ui-form-row">
             <Field label="Price (LKR)">
